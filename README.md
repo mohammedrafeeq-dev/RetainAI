@@ -35,7 +35,7 @@ Customer churn is one of the most critical challenges in business — **retainin
 
 ### Problem Statement
 
-Given a dataset of ~10,000 customers with 30 features (demographics, purchase behaviour, engagement metrics), build a model that accurately identifies at-risk customers while addressing severe class imbalance (~85/15 split).
+Given a dataset of 15,000 customers with 30 features (demographics, purchase behaviour, engagement metrics), build a model that accurately identifies at-risk customers while addressing severe class imbalance (~85/15 split).
 
 ---
 
@@ -43,8 +43,8 @@ Given a dataset of ~10,000 customers with 30 features (demographics, purchase be
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| **ROC-AUC** | 0.91+ | XGBoost on test set |
-| **Recall (Churn)** | 0.82 | Catches 82% of churning customers |
+| **ROC-AUC** | 0.8855 | XGBoost on test set |
+| **Recall (Churn)** | 0.8065 | Catches 81% of churning customers |
 | **Stability Gap** | < 0.03 | Low gap between Test and CV scores |
 | **Risk Segments** | 4 | Critical, High, Moderate, Low risk tiers |
 

@@ -14,67 +14,6 @@ inject_css()
 st.markdown(page_header("Model Performance",
     "Comprehensive ML evaluation and model comparison dashboard"), unsafe_allow_html=True)
 
-metrics = load_metrics()
-results = metrics['results']
-cm_data = metrics['confusion_matrices']
-roc_data = metrics['roc_data']
-cv_data = metrics['cv_results']
-
-# ── Best Model KPIs ──────────────────────────────────────────
-st.markdown(section_header("🏆 Best Model — XGBoost"), unsafe_allow_html=True)
-xgb = results['XGBoost']
-c1, c2, c3, c4, c5 = st.columns(5)
-with c1:
-    st.markdown(metric_card("🎯", f"{xgb['Accuracy']:.1%}", "Accuracy", "blue"), unsafe_allow_html=True)
-with c2:
-    st.markdown(metric_card("🔬", f"{xgb['Precision']:.1%}", "Precision", "purple"), unsafe_allow_html=True)
-with c3:
-    st.markdown(metric_card("📡", f"{xgb['Recall']:.1%}", "Recall", "green"), unsafe_allow_html=True)
-with c4:
-    st.markdown(metric_card("⚖️", f"{xgb['F1 Score']:.1%}", "F1 Score", "amber"), unsafe_allow_html=True)
-with c5:
-    st.markdown(metric_card("📈", f"{xgb['ROC-AUC']:.1%}", "ROC-AUC", "blue"), unsafe_allow_html=True)
-
-st.markdown(glow_divider(), unsafe_allow_html=True)
-
-# ── ROC Curves ───────────────────────────────────────────────
-col_roc, col_cm = st.columns([1, 1])
-
-with col_roc:
-    st.markdown(section_header("📈 ROC Curves — All Models"), unsafe_allow_html=True)
-    fig_roc = go.Figure()
-    # Random baseline
-    fig_roc.add_trace(go.Scatter(
-        x=[0, 1], y=[0, 1], mode='lines', name='Random Baseline',
-        line=dict(dash='dash', color='rgba(255,255,255,0.15)', width=1.5),
-    ))
-    for name in MODEL_NAMES:
-        fpr = roc_data[name]['fpr']
-        tpr = roc_data[name]['tpr']
-        auc_val = results[name]['ROC-AUC']
-        fig_roc.add_trace(go.Scatter(
-            x=fpr, y=tpr, mode='lines',
-            name=f"{name} (AUC={auc_val:.3f})",
-            line=dict(color=MODEL_COLORS[name], width=2.5),
-            fill='tonexty' if name == 'XGBoost' else None,
-            fillcolor=f"rgba({','.join(str(int(MODEL_COLORS[name].lstrip('#')[i:i+2],16)) for i in (0,2,4))},0.05)" if name == 'XGBoost' else None,
-        ))
-    fig_roc.update_layout(
-import streamlit as st
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import numpy as np
-
-st.set_page_config(page_title="Model Performance | RetainAI", page_icon="📊", layout="wide")
-
-from utils.styles import inject_css, page_header, section_header, glow_divider, metric_card
-from utils.data_loader import load_metrics
-from utils.config import MODEL_COLORS, MODEL_NAMES
-
-inject_css()
-st.markdown(page_header("Model Performance",
-    "Comprehensive ML evaluation and model comparison dashboard"), unsafe_allow_html=True)
-
 st.caption(
     "Every figure on this page is the archived saved evaluation in models/metrics.json "
     "(May 2026 run), read straight from that file. It is not a fresh retrain. "

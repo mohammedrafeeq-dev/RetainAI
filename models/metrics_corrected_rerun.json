@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "generated_at": "2026-12-17T19:57:50+00:00",
+    "script": "train.py",
+    "label": "corrected rerun",
+    "note": "Preprocessing (IQR caps, one-hot encoder, scaler) and SMOTE are fitted inside the training fold only. This file is a separate run and must not be mixed with the archived evaluation in models/metrics.json.",
+    "dataset": "data/Sales_Marketing_Customer_Dataset.csv",
+    "rows": 15000,
+    "train_rows": 12000,
+    "test_rows": 3000,
+    "features": 21,
+    "encoded_features": null,
+    "random_state": 42,
+    "split": "80/20 stratified, random_state=42",
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42), preprocessing and SMOTE refitted per fold"
+  },
+  "results": {
+    "Logistic Regression": {
+      "Accuracy": 0.7073333333333334,
+      "Precision": 0.3068391866913124,
+      "Recall": 0.7217391304347827,
+      "F1 Score": 0.43060959792477305,
+      "ROC-AUC": 0.7691389934953783
+    },
+    "Random Forest": {
+      "Accuracy": 0.8566666666666667,
+      "Precision": 0.5210674157303371,
+      "Recall": 0.8065217391304348,
+      "F1 Score": 0.6331058020477816,
+      "ROC-AUC": 0.8748057172201301
+    },
+    "XGBoost": {
+      "Accuracy": 0.855,
+      "Precision": 0.5172890733056709,
+      "Recall": 0.8130434782608695,
+      "F1 Score": 0.63229078613694,
+      "ROC-AUC": 0.8867836357411846
+    }
+  },
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        1790,
+        750
+      ],
+      [
+        128,
+        332
+      ]
+    ],
+    "Random Forest": [
+      [
+        2199,
+        341
+      ],
+      [
+        89,
+        371
+      ]
+    ],
+    "XGBoost": [
+      [
+        2191,
+        349
+      ],
+      [
+        86,
+        374
+      ]
+    ]
+  },
+  "cv_results": {
+    "Logistic Regression": 0.7706018824247372,
+    "Random Forest": 0.865353313555792,
+    "XGBoost": 0.8774846233903336
+  },
+  "combined": {
+    "Logistic Regression": {
+      "Test ROC-AUC": 0.7691389934953783,
+      "CV ROC-AUC": 0.7706018824247372,
+      "Combined_Score": 0.7698704379600577,
+      "Gap": 0.0014628889293588632
+    },
+    "Random Forest": {
+      "Test ROC-AUC": 0.8748057172201301,
+      "CV ROC-AUC": 0.865353313555792,
+      "Combined_Score": 0.870079515387961,
+      "Gap": 0.009452403664338083
+    },
+    "XGBoost": {
+      "Test ROC-AUC": 0.8867836357411846,
+      "CV ROC-AUC": 0.8774846233903336,
+      "Combined_Score": 0.8821341295657591,
+      "Gap": 0.009299012350850955
+    }
+  },
+  "best_model": "XGBoost"
+}

@@ -9,7 +9,10 @@ plotly==6.7.0
 
 # Machine Learning
 scikit-learn==1.8.0
-xgboost==3.2.0
+# xgboost-cpu, not xgboost: the xgboost wheel pulls in nvidia-nccl-cu12
+# (321 MB of CUDA libraries) on every cold install, which is dead weight
+# for a CPU-only app on a 1 GB container. Same module name and version.
+xgboost-cpu==3.2.0
 imbalanced-learn==0.14.1
 
 # Statistics

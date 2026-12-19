@@ -3,8 +3,6 @@ pandas==3.0.3
 numpy==2.4.5
 
 # Visualization
-matplotlib==3.10.9
-seaborn==0.13.2
 plotly==6.7.0
 
 # Machine Learning
@@ -14,9 +12,6 @@ scikit-learn==1.8.0
 # for a CPU-only app on a 1 GB container. Same module name and version.
 xgboost-cpu==3.2.0
 imbalanced-learn==0.14.1
-
-# Statistics
-scipy==1.17.1
 
 # Dashboard
 

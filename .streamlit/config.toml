@@ -1,9 +1,7 @@
 [server]
-port = 8501
-address = "0.0.0.0"
+# Streamlit Community Cloud supplies the port and address; keep XSRF
+# protection on so the browser session can talk to the server normally.
 headless = true
-enableCORS = false
-enableXsrfProtection = false
 
 [theme]
 base = "dark"

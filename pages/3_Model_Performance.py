@@ -8,7 +8,7 @@ st.set_page_config(page_title="Model Performance | RetainAI", page_icon="📊", 
 
 from utils.styles import inject_css, page_header, section_header, glow_divider, metric_card
 from utils.data_loader import load_metrics
-from utils.config import MODEL_COLORS, MODEL_NAMES, hex_to_rgba
+from utils.config import MODEL_COLORS, MODEL_NAMES
 
 inject_css()
 st.markdown(page_header("Model Performance",
@@ -90,7 +90,7 @@ with col_cm:
                 z=cm, x=labels, y=labels,
                 text=cm, texttemplate="%{text}",
                 textfont=dict(size=20, color='white'),
-                colorscale=[[0, '#0a0e27'], [0.5, hex_to_rgba(MODEL_COLORS[name], 0.5)],
+                colorscale=[[0, '#0a0e27'], [0.5, MODEL_COLORS[name] + '80'],
                             [1, MODEL_COLORS[name]]],
                 showscale=False, hoverinfo='skip',
             ))

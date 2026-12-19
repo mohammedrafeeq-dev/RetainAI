@@ -60,3 +60,14 @@ MODEL_COLORS = {
     "Random Forest": "#10b981",
     "XGBoost": "#7c3aed",
 }
+
+
+def hex_to_rgba(hex_color: str, alpha: float) -> str:
+    """Turn '#rrggbb' into an rgba() string with the given alpha.
+
+    Plotly 6 rejects 8-digit hex ('#rrggbbaa') inside a colorscale, so any
+    translucent colour for a chart has to be written as rgba().
+    """
+    h = hex_color.lstrip('#')
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgba({r},{g},{b},{alpha})"

@@ -91,15 +91,20 @@ def load_class_distribution():
 
 
 @st.cache_data(show_spinner=False)
-def compute_similarity_matrix():
+def compute_similarity_scores(idx: int):
+    """Cosine similarity of one customer against every row.
+
+    Computed one row at a time: the full 15,000 x 15,000 matrix needs about
+    1.8 GB and gets the app killed on a small host, while a single row is
+    around 120 KB.
+    """
     from sklearn.metrics.pairwise import cosine_similarity
     scaled = load_scaled_data()
-    return cosine_similarity(scaled)
+    return cosine_similarity(scaled[idx:idx + 1], scaled)[0]
 
 
 def get_similar_customers(idx, top_n=5):
-    sim_matrix = compute_similarity_matrix()
-    scores = sim_matrix[idx]
+    scores = compute_similarity_scores(idx)
     similar = scores.argsort()[::-1]
     similar = similar[similar != idx][:top_n]
     return pd.DataFrame({

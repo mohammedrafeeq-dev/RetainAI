@@ -2,6 +2,11 @@
 # Streamlit Community Cloud supplies the port and address; keep XSRF
 # protection on so the browser session can talk to the server normally.
 headless = true
+# The container's inotify limit is too small for watchdog: every boot logs
+# "Failed to schedule watch observer for path /mount/src/retainai/pages" with
+# OSError [Errno 24] "inotify instance limit reached". Nothing edits files on a
+# deployed app, so the file watcher has nothing to do here.
+fileWatcherType = "none"
 
 [theme]
 base = "dark"
